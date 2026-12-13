@@ -9,7 +9,7 @@ An end-to-end full-stack financial research assistant powered by **FastAPI**, **
 | Member | Role & Module Ownership | Key Files |
 | :--- | :--- | :--- |
 | **Hamza Fiaz** *(Group Leader)* | LangGraph Orchestration, FastAPI Gateway & Full-Stack Integration | `backend/agent/graph.py`, `backend/api/server.py`, `frontend/src/App.jsx` |
-| **Sidra Iqbal** | PDF Ingestion, SEC Section Chunker & ChromaDB Retrieval | `backend/ingestion/loader.py`, `chunker.py`, `pipeline.py`, `backend/tools/retrieval.py` |
+| **Maryam Shafaqat** | PDF Ingestion, SEC Section Chunker & ChromaDB Retrieval | `backend/ingestion/loader.py`, `chunker.py`, `pipeline.py`, `backend/tools/retrieval.py` |
 | **Shumail Mhadi** | Live Market Data Tools & TTL Caching | `backend/tools/market_data.py` |
 | **Areej Fatima** | Agent State, Prompts & SQLite Session Memory | `backend/agent/state.py`, `prompts.py`, `memory.py` |
 | **Avisa Raheel** | Input/Output Guardrails & Pytest Evaluation Suite | `backend/agent/guardrails.py`, `backend/tests/test_smoke.py` |
