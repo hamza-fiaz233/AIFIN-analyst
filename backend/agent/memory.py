@@ -3,6 +3,7 @@ import json
 import sqlite3
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
+from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_groq import ChatGroq
 from langchain_openai import ChatOpenAI
 from langgraph.checkpoint.sqlite import SqliteSaver
@@ -13,10 +14,19 @@ _checkpointer_instance: Optional[SqliteSaver] = None
 
 def get_llm(temperature: float = 0.1):
     """
-    Return the configured LLM client (Groq by default, OpenAI as fallback)
+    Return the configured LLM client (Gemini, OpenAI, or Groq)
     with low temperature for reliable financial reasoning and tool calling.
     """
     provider = settings.LLM_PROVIDER.lower().strip()
+
+    if provider == "gemini":
+        if not settings.GEMINI_API_KEY or settings.GEMINI_API_KEY == "your_gemini_api_key_here":
+            raise ValueError("GEMINI_API_KEY is missing in your .env file.")
+        return ChatGoogleGenerativeAI(
+            model=settings.GEMINI_MODEL,
+            google_api_key=settings.GEMINI_API_KEY,
+            temperature=temperature,
+        )
 
     if provider == "openai":
         if not settings.OPENAI_API_KEY or settings.OPENAI_API_KEY == "your_openai_api_key_here":

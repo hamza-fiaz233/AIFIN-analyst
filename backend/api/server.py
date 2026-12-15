@@ -49,14 +49,29 @@ class ChatResponse(BaseModel):
 
 @app.get("/api/health")
 def health_check():
+    model_map = {
+        "groq": settings.GROQ_MODEL,
+        "openai": settings.OPENAI_MODEL,
+        "gemini": settings.GEMINI_MODEL,
+    }
     return {
         "status": "ok",
         "service": settings.PROJECT_NAME,
         "version": settings.VERSION,
         "llm_provider": settings.LLM_PROVIDER,
-        "model": settings.GROQ_MODEL if settings.LLM_PROVIDER == "groq" else settings.OPENAI_MODEL,
-        "groq_key_configured": bool(
-            settings.GROQ_API_KEY and settings.GROQ_API_KEY != "your_groq_api_key_here"
+        "model": model_map.get(settings.LLM_PROVIDER, settings.GEMINI_MODEL),
+        "api_key_configured": bool(
+            (settings.LLM_PROVIDER == "gemini" and settings.GEMINI_API_KEY)
+            or (
+                settings.LLM_PROVIDER == "groq"
+                and settings.GROQ_API_KEY
+                and settings.GROQ_API_KEY != "your_groq_api_key_here"
+            )
+            or (
+                settings.LLM_PROVIDER == "openai"
+                and settings.OPENAI_API_KEY
+                and settings.OPENAI_API_KEY != "your_openai_api_key_here"
+            )
         ),
         "utc_timestamp": datetime.now(timezone.utc).isoformat(),
     }

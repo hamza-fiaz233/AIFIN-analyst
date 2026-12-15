@@ -1,6 +1,6 @@
 # FinAI Analyst — Agentic RAG Chatbot for Live Stock & Finance Analysis
 
-An end-to-end full-stack financial research assistant powered by **FastAPI**, **LangGraph**, **ChromaDB**, **yfinance**, and **React + Vite + Tailwind CSS**.
+An end-to-end full-stack financial research assistant powered by **FastAPI**, **LangGraph**, **ChromaDB**, **yfinance**, **Google Gemini**, and **React + Vite + Tailwind CSS**.
 
 ---
 
@@ -28,10 +28,18 @@ py -3.11 -m venv .venv
 .venv\Scripts\activate
 python -m pip install --upgrade pip
 python -m pip install -r backend\requirements.txt
-python -m pip install --upgrade yfinance
+python -m pip install --upgrade yfinance langchain-google-genai
 copy .env.example .env
 ```
-Add your `GROQ_API_KEY` inside `.env`, then start FastAPI:
+
+Open `.env` and set your LLM provider and API key (Gemini is configured by default; Groq and OpenAI are also supported):
+```env
+LLM_PROVIDER=gemini
+GEMINI_API_KEY=your_gemini_api_key_here
+GEMINI_MODEL=gemini-3.5-flash-lite
+```
+
+Then start FastAPI:
 ```cmd
 python -m uvicorn backend.api.server:app --reload --port 8000
 ```
